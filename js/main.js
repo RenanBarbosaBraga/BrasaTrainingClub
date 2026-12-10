@@ -6,6 +6,62 @@ const WHATSAPP_NUMBER = '';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- Abertura: chama que voa até a logo ---------- */
+const introFlame = document.querySelector('.intro-flame');
+const introBackdrop = document.querySelector('.intro-backdrop');
+const root = document.documentElement;
+
+function endIntro() {
+  root.classList.remove('intro', 'intro-playing');
+  introFlame.remove();
+  introBackdrop.remove();
+}
+
+if (!root.classList.contains('intro')) {
+  endIntro();
+} else {
+  try { sessionStorage.setItem('brasa-intro', '1'); } catch (e) {}
+  let leaving = false;
+
+  const leave = () => {
+    if (leaving || !introFlame.isConnected) return;
+    leaving = true;
+    root.classList.remove('intro-playing'); // hero começa a entrar enquanto a chama voa
+    introBackdrop.classList.add('is-leaving');
+
+    const mark = document.querySelector('.site-header .logo-mark').getBoundingClientRect();
+    const r = introFlame.getBoundingClientRect();
+    // posição da chama dentro do quadro do vídeo (medida nos frames: base em 77%, altura 60%)
+    const ax = r.width * 0.502;
+    const ay = r.height * 0.773;
+    const scale = (mark.height * 0.75) / (r.height * 0.604);
+    const dx = mark.left + mark.width / 2 - (r.left + ax);
+    const dy = mark.top + mark.height * 0.84 - (r.top + ay); // base do desenho da logo
+    introFlame.style.transformOrigin = `${ax}px ${ay}px`;
+
+    const duration = 1200;
+    const landed = `translate(${dx}px, ${dy}px) scale(${scale})`;
+    introFlame.animate(
+      [
+        { transform: 'none', opacity: 1, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+        { transform: landed, opacity: 1, offset: 0.8 }, // pousa na logo...
+        { transform: landed, opacity: 0 }, // ...e se dissolve nela
+      ],
+      { duration, fill: 'forwards' }
+    ).finished.then(endIntro, endIntro);
+    setTimeout(() => root.classList.remove('intro'), duration * 0.8); // logo acende enquanto a chama some
+  };
+
+  // depois que a chama cresceu (~2,4 s do vídeo); clique ou Esc pula
+  introFlame.addEventListener('timeupdate', () => { if (introFlame.currentTime >= 2.4) leave(); });
+  introFlame.addEventListener('ended', leave);
+  introFlame.addEventListener('error', endIntro);
+  introBackdrop.addEventListener('click', leave);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
+  setTimeout(leave, 6000); // rede lenta: não segura o visitante
+  introFlame.play().catch(endIntro);
+}
+
 /* ---------- Vídeo de fundo do hero ---------- */
 const heroVideo = document.querySelector('.hero-video');
 const videoToggle = document.querySelector('.video-toggle');

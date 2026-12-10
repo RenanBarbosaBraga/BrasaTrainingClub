@@ -7,7 +7,8 @@ Landing page de página única para a **Brasa Training Club**, academia de forç
 ```
 index.html      # Marcação e conteúdo da página
 css/styles.css  # Estilos (mobile first)
-js/main.js      # Menu mobile, interações e formulário → WhatsApp
+js/main.js      # Abertura, menu mobile, interações e formulário → WhatsApp
+media/          # Vídeo da abertura (chama que vira a logo)
 ```
 
 HTML, CSS e JavaScript puros — sem build, sem dependências.

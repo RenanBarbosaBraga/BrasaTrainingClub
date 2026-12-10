@@ -1026,6 +1026,38 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 
+/* ---------- Abertura: chama que vira a logo ---------- */
+.intro-backdrop,
+.intro-flame { display: none; }
+.intro .intro-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--bg);
+  cursor: pointer;
+  transition: background-color 0.7s var(--ease);
+}
+.intro .intro-backdrop.is-leaving { background-color: transparent; }
+/* irmão do fundo (não filho) para o "screen" apagar o preto do vídeo sobre a página real */
+.intro .intro-flame {
+  display: block;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%; /* propriedade separada: o voo anima "transform" sem conflito */
+  z-index: 301;
+  width: min(160vw, 175vh);
+  height: min(91.4vw, 100vh);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.intro-playing { overflow: hidden; }
+.intro-playing .hero-video,
+.intro-playing .hero-enter { animation-play-state: paused; }
+.site-header .logo-mark { transition: opacity 0.25s; }
+.intro .site-header .logo-mark { opacity: 0; }
+
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

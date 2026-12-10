@@ -14,10 +14,24 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    // abertura com a chama: uma vez por sessão e nunca com "reduzir movimento"
+    try {
+      if (!sessionStorage.getItem('brasa-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro', 'intro-playing');
+        // rede de segurança: se o main.js não carregar, a camada escura não fica para sempre (pior caso normal: 7,2 s)
+        setTimeout(() => document.documentElement.classList.remove('intro', 'intro-playing'), 8000);
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Abertura: a chama cresce e voa até a logo do cabeçalho (js/main.js) -->
+  <div class="intro-backdrop" aria-hidden="true"></div>
+  <video class="intro-flame" src="media/intro-chama.mp4" muted playsinline preload="none" aria-hidden="true"></video>
 
   <!-- ============ CABEÇALHO ============ -->
   <header class="site-header" id="topo">
